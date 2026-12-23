@@ -168,12 +168,9 @@
     const phone=document.getElementById('visitorPhone').value.trim();
     const service=document.getElementById('service').value;
     const message=document.getElementById('message').value.trim();
-    const body=`Name: ${name}\\nPhone: ${phone}\\nService: ${service}\\nRequirement: ${message}`;
-    document.getElementById('formNote').textContent='Your enquiry has been prepared. Direct sending will be enabled once the verified business WhatsApp number or email is added.';
-    const blob=new Blob([body],{type:'text/plain'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='solarconnect-enquiry.txt';a.click();URL.revokeObjectURL(url);
-  });
+    const text = `Name: ${name}\nPhone: ${phone}\nService: ${service}\nMessage: ${message}`;
+window.open(`https://wa.me/923003929312?text=` + encodeURIComponent(text), '_blank');
 </script>
+  
 </body>
 </html>
